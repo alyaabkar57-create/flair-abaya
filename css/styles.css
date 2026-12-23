@@ -1465,3 +1465,128 @@ input:focus-visible {
   }
 }
 
+/* ============================================
+   Intro / Splash Screen
+   ============================================ */
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(ellipse at center, #FFFFFF 0%, #FAF5EE 62%, #FAF5EE 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 900ms cubic-bezier(0.4, 0, 0.2, 1), visibility 900ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.intro-screen.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.intro-screen.is-hidden {
+  display: none !important;
+}
+
+.intro-inner {
+  text-align: center;
+  position: relative;
+}
+
+.intro-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.intro-word {
+  display: block;
+  font-family: var(--font-serif);
+  color: #000000;
+  direction: ltr;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(18px);
+  animation: introReveal 1200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.intro-word-flair {
+  font-size: clamp(2.8rem, 8vw, 5.2rem);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  animation-delay: 200ms;
+}
+
+.intro-word-abaya {
+  font-size: clamp(0.85rem, 2.2vw, 1.35rem);
+  font-weight: 400;
+  letter-spacing: 0.72em;
+  text-indent: 0.72em;
+  color: #1A1A1A;
+  animation-delay: 650ms;
+}
+
+.intro-line {
+  width: 54px;
+  height: 1px;
+  background: #767676;
+  margin: 28px auto 0;
+  opacity: 0;
+  transform: scaleX(0.4);
+  animation: introLine 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: 1000ms;
+}
+
+@keyframes introReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes introLine {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.4);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+body.intro-open {
+  overflow: hidden;
+}
+
+@media (max-width: 680px) {
+  .intro-word-flair {
+    letter-spacing: 0.18em;
+    text-indent: 0.18em;
+  }
+  .intro-word-abaya {
+    letter-spacing: 0.52em;
+    text-indent: 0.52em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-word,
+  .intro-line {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .intro-screen {
+    transition: opacity 200ms ease, visibility 200ms ease;
+  }
+}

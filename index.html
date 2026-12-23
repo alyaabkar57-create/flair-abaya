@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=GFS+Didot&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <noscript><style>.intro-screen{display:none!important}</style></noscript>
 
   <script type="application/ld+json">
   {
@@ -34,6 +35,40 @@
   </script>
 </head>
 <body>
+  <div class="intro-screen" id="introScreen" aria-label="شاشة الترحيب" role="status">
+    <div class="intro-inner">
+      <div class="intro-mark">
+        <span class="intro-word intro-word-flair">FLAIR</span>
+        <span class="intro-word intro-word-abaya">ABAYA</span>
+      </div>
+      <div class="intro-line" aria-hidden="true"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var intro = document.getElementById('introScreen');
+      if (!intro) return;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var seen = false;
+      try { seen = sessionStorage.getItem('flair_intro_seen') === '1'; } catch (e) {}
+      if (seen) {
+        intro.className += ' is-hidden';
+        return;
+      }
+      document.body.className += ' intro-open';
+      try { sessionStorage.setItem('flair_intro_seen', '1'); } catch (e) {}
+      var holdDelay = reduce ? 300 : 4200;
+      setTimeout(function () {
+        intro.className += ' is-leaving';
+        setTimeout(function () {
+          intro.className += ' is-hidden';
+          intro.setAttribute('aria-hidden', 'true');
+          document.body.className = document.body.className.replace(/\bintro-open\b/g, '').trim();
+        }, 900);
+      }, holdDelay);
+    })();
+  </script>
+
 
   <div class="announcement-bar">
     <p>أناقة هادئة.. لتفاصيل تليق بك</p>
