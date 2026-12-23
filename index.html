@@ -57,7 +57,7 @@
       }
       document.body.className += ' intro-open';
       try { sessionStorage.setItem('flair_intro_seen', '1'); } catch (e) {}
-      var holdDelay = reduce ? 300 : 4200;
+      var holdDelay = reduce ? 300 : 3000;
       setTimeout(function () {
         intro.className += ' is-leaving';
         setTimeout(function () {
