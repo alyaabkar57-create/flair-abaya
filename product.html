@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تفاصيل العباية | FLAIR ABAYA</title>
+  <meta name="description" content="تفاصيل العباية، الألوان والمقاسات المتوفرة في متجر FLAIR ABAYA.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#FAF5EE">
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="FLAIR ABAYA">
+  <meta property="og:image" content="assets/logo.png">
+  <meta property="og:locale" content="ar_AR">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=GFS+Didot&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="announcement-bar">
+    <p>أناقة هادئة.. لتفاصيل تليق بك</p>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" aria-label="القائمة الرئيسية">
+        <a class="nav-link" href="index.html">الرئيسية</a>
+        <a class="nav-link active" href="index.html#collection">العبايات</a>
+        <a class="nav-link" href="index.html#about">عن المتجر</a>
+        <a class="nav-link" href="index.html#contact">تواصل معنا</a>
+      </nav>
+
+      <a class="brand" href="index.html" aria-label="FLAIR ABAYA - الرئيسية">
+        <img class="brand-logo" src="assets/logo.png" alt="شعار FLAIR ABAYA" width="152" height="84">
+      </a>
+
+      <div class="header-spacer">
+        <span class="header-note" aria-hidden="true">Flair Abaya</span>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="قائمة الجوال">
+      <a class="nav-link" href="index.html">الرئيسية</a>
+      <a class="nav-link" href="index.html#collection">العبايات</a>
+      <a class="nav-link" href="index.html#about">عن المتجر</a>
+      <a class="nav-link" href="index.html#contact">تواصل معنا</a>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb" aria-label="مسار التنقل">
+    <div class="breadcrumb-inner">
+      <a href="index.html">الرئيسية</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <a href="index.html#collection">العبايات</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current" id="breadcrumbProduct">تفاصيل العباية</span>
+    </div>
+  </nav>
+
+  <main class="product-page" id="productPage">
+    <div class="product-layout" id="productLayout">
+      <!-- تُبنى تفاصيل المنتج تلقائيًا من js/products-data.js -->
+    </div>
+    <div class="product-not-found" id="productNotFound" hidden>
+      <h2>العباية غير متوفرة حاليًا</h2>
+      <p>ربما تم تحديث التشكيلة أو أن الرابط غير صحيح. يمكنكِ العودة لتصفّح العبايات المتوفرة.</p>
+      <a class="btn-outline" href="index.html#collection">العودة إلى التشكيلة</a>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="brand-logo" src="assets/logo.png" alt="شعار FLAIR ABAYA" width="132" height="74">
+        <p class="footer-about">متجر عبايات نسائية يقدّم قطعًا أنيقة بتصميم بسيط ولمسة فاخرة هادئة.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>روابط سريعة</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="index.html#collection">العبايات</a></li>
+          <li><a href="index.html#about">عن المتجر</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>المقاسات</h2>
+        <ul class="footer-links">
+          <li><span>المقاسات الموحدة: 52 – 54 – 56 – 58</span></li>
+          <li><span>تُحدّد المقاسات المتوفرة لكل قطعة في صفحتها</span></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>تواصل معنا</h2>
+        <ul class="footer-links" id="footerContactLinks">
+          <li><span>للطلبات والاستفسارات عبر صفحاتنا الرسمية</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© <span id="currentYear"></span> FLAIR ABAYA. جميع الحقوق محفوظة.</p>
+      <span class="footer-copy-latin">FLAIR ABAYA</span>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/products-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>
